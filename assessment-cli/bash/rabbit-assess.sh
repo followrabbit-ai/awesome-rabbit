@@ -151,8 +151,10 @@ parse_args() {
       --storage-physical-active-price) STORAGE_PHYSICAL_ACTIVE="${2:-}"; shift 2 ;;
       --storage-physical-lt-price)     STORAGE_PHYSICAL_LT="${2:-}"; shift 2 ;;
       --categories)
-        local IFS=','
-        for c in ${2:-}; do CATEGORIES+=("$c"); done
+        # IFS only for this read: set with `local` it stayed changed for the rest of the function.
+        local cats=()
+        IFS=',' read -r -a cats <<<"${2:-}"
+        for c in "${cats[@]}"; do CATEGORIES+=("$c"); done
         shift 2 ;;
       --sql-dir)          SQL_DIR="${2:-}"; shift 2 ;;
       --dry-run)          DRY_RUN=1; shift ;;
