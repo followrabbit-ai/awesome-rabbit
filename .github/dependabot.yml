@@ -6,6 +6,8 @@ updates:
       - "dependencies"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 7
     groups:
       patch-updates:
         update-types:
@@ -24,6 +26,8 @@ updates:
       - "dependencies"
     schedule:
       interval: "daily"
+    cooldown:
+      default-days: 7
     groups:
       patch-updates:
         update-types:
